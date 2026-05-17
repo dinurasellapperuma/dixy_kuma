@@ -1,0 +1,665 @@
+/* ============================================================
+   CUTE KUMA — LIGHT THEME (shadcn/ui inspired)
+   - Logo + title centered
+   - Light theme only (no dark mode)
+   - Clean, modern shadcn/ui aesthetic
+   ============================================================ */
+
+/* GLOBALS
+-------------------------------------------------- */
+
+:root {
+  /* Palette colors */
+  --color-gray: #6b7280;
+  --color-red: #ef4444;
+  --color-orange: #f59e0b;
+  --color-teal: #14b8a6;
+  --color-blue: #3b82f6;
+  --color-green: #22c55e;
+  --color-indigo: #6366f1;
+  --color-purple: #a855f7;
+  --color-pink: #ec4899;
+
+  /* Palette RGB colors */
+  --rgb-color-gray: 107, 114, 128;
+  --rgb-color-red: 239, 68, 68;
+  --rgb-color-orange: 245, 158, 11;
+  --rgb-color-teal: 20, 184, 166;
+  --rgb-color-blue: 59, 130, 246;
+  --rgb-color-green: 34, 197, 94;
+  --rgb-color-indigo: 99, 102, 241;
+  --rgb-color-purple: 168, 85, 247;
+  --rgb-color-pink: 236, 72, 153;
+
+  /* Light theme base colors — shadcn/ui style */
+  --color-bg: #f9fafb;
+  --color-text-primary: #374151;
+  --color-text-heading: #111827;
+  --color-text-secondary: #9ca3af;
+  --color-block-bg: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-uptime-bar-empty-bg: #e5e7eb;
+  --color-tooltip-bg: #ffffff;
+
+  /* Button: Secondary */
+  --color-btn-secondary-bg: transparent;
+  --color-btn-secondary-hover-bg: #f3f4f6;
+  --color-btn-secondary-active-bg: #e5e7eb;
+  --color-btn-secondary-border: rgba(0, 0, 0, 0.12);
+
+  /* Sizing */
+  --size-container-width: 864px;
+  --size-edit-container-width: 1164px;
+  --size-logo-width: 56px;
+  --size-logo-height: 56px;
+  --size-uptime-bar-height: 20px;
+
+  /* Spacing */
+  --spacing-4: .25rem;
+  --spacing-8: .5rem;
+  --spacing-12: .75rem;
+  --spacing-16: 1rem;
+  --spacing-20: 1.25rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+
+  /* Border radius — shadcn uses slightly larger radii */
+  --border-radius-200: .375rem;
+  --border-radius-400: .5rem;
+  --border-radius-500: .75rem;
+
+  /* Typography */
+  --font-size-50: 0.75rem;
+  --font-size-100: .875rem;
+  --font-size-300: 1.125rem;
+  --font-size-350: 1.25rem;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-line-height-200: var(--spacing-24);
+
+  /* Shadow — shadcn/ui subtle shadows */
+  --shadow-filter: 0px 1px 3px 0px rgba(0,0,0,.07), 0px 1px 2px -1px rgba(0,0,0,.07);
+  --shadow-card: 0px 1px 3px 0px rgba(0,0,0,.06), 0px 1px 2px 0px rgba(0,0,0,.04);
+
+  /* Font — Inter/system stack like shadcn */
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* FORCE LIGHT THEME — override any dark mode
+-------------------------------------------------- */
+
+html,
+body,
+.dark {
+  /* Reset dark overrides back to light */
+  --color-bg: #f9fafb !important;
+  --color-text-primary: #374151 !important;
+  --color-text-heading: #111827 !important;
+  --color-text-secondary: #9ca3af !important;
+  --color-block-bg: #ffffff !important;
+  --color-border: rgba(0, 0, 0, 0.08) !important;
+  --color-uptime-bar-empty-bg: #e5e7eb !important;
+  --color-tooltip-bg: #ffffff !important;
+  --color-btn-secondary-bg: transparent !important;
+  --color-btn-secondary-hover-bg: #f3f4f6 !important;
+  --color-btn-secondary-active-bg: #e5e7eb !important;
+  --color-btn-secondary-border: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* BASE STRUCTURE
+-------------------------------------------------- */
+
+body,
+body:not(:has(.edit)) {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-family) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  margin-top: 0 !important;
+  padding: var(--spacing-32) var(--spacing-20) 0;
+  max-width: var(--size-container-width);
+}
+
+/* Link (excluding button) */
+a:not(.btn) {
+  color: inherit;
+  text-underline-offset: .125em;
+  transition: color 0.15s ease;
+}
+a:not(.btn):hover,
+a:not(.btn):focus-visible {
+  outline: none;
+  color: var(--color-blue);
+}
+
+/* HEADER — centered logo + title
+-------------------------------------------------- */
+
+/* Wrapper: stack vertically and center */
+.title-flex {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin-bottom: var(--spacing-32) !important;
+  gap: var(--spacing-12);
+}
+
+/* Center the logo wrapper */
+.logo-wrapper {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Resize the logo */
+.logo {
+  width: var(--size-logo-width) !important;
+  height: var(--size-logo-height) !important;
+}
+
+/* Remove the default margin of the logo */
+[dir="ltr"] .logo {
+  margin-right: 0 !important;
+}
+
+/* SHOW the page title next to/below logo — override cute-kuma's hide */
+span[data-v-7d4a7f28] {
+  display: block !important;
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  text-align: center;
+  margin-top: var(--spacing-4);
+}
+
+/* ADMIN BUTTONS
+-------------------------------------------------- */
+
+.mb-4[data-v-a2098280]:has([data-testid="edit-button"]) {
+  margin-bottom: var(--spacing-32) !important;
+}
+
+.mb-4[data-v-a2098280]:has([data-testid="edit-button"]) div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-8);
+}
+
+.mb-4[data-v-a2098280]:has([data-testid="edit-button"]) div button {
+  margin: 0 !important;
+}
+
+/* Admin button */
+.mb-4[data-v-a2098280]:has([data-testid="edit-button"]) .btn-primary {
+  box-shadow: none;
+  border: 1px solid var(--color-btn-secondary-border);
+  border-radius: var(--border-radius-400);
+  background-color: var(--color-btn-secondary-bg);
+  padding: var(--spacing-4) var(--spacing-12);
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-100);
+  line-height: var(--font-line-height-200);
+  transition: background-color 0.15s ease;
+}
+.mb-4[data-v-a2098280]:has([data-testid="edit-button"]) .btn-primary:hover,
+.mb-4[data-v-a2098280]:has([data-testid="edit-button"]) .btn-primary:focus-visible {
+  background-color: var(--color-btn-secondary-hover-bg);
+}
+.mb-4[data-v-a2098280]:has([data-testid="edit-button"]) .btn-primary:active {
+  box-shadow: none;
+  background-color: var(--color-btn-secondary-active-bg);
+}
+.mb-4[data-v-a2098280]:has([data-testid="edit-button"]) .btn-primary svg {
+  display: none;
+}
+
+/* INCIDENT BLOCK
+-------------------------------------------------- */
+
+.incident[data-v-a2098280] {
+  margin-bottom: var(--spacing-16) !important;
+  box-shadow: none;
+  border-radius: var(--border-radius-500);
+  padding: var(--spacing-20) !important;
+  color: var(--color-text-heading) !important;
+}
+.incident[data-v-a2098280].bg-info {
+  border: 1px solid rgba(var(--rgb-color-teal), .2);
+  background-color: rgba(var(--rgb-color-teal), .06) !important;
+}
+.incident[data-v-a2098280].bg-warning {
+  border: 1px solid rgba(var(--rgb-color-orange), .2);
+  background-color: rgba(var(--rgb-color-orange), .06) !important;
+}
+.incident[data-v-a2098280].bg-danger {
+  border: 1px solid rgba(var(--rgb-color-red), .2);
+  background-color: rgba(var(--rgb-color-red), .06) !important;
+}
+.incident[data-v-a2098280].bg-primary {
+  border: 1px solid rgba(var(--rgb-color-green), .2);
+  background-color: rgba(var(--rgb-color-green), .06) !important;
+}
+.incident[data-v-a2098280].bg-light {
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-block-bg) !important;
+}
+.incident[data-v-a2098280].bg-dark {
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg) !important;
+}
+
+.incident[data-v-a2098280] h4 {
+  font-size: var(--font-size-300);
+}
+
+.incident[data-v-a2098280] div {
+  color: var(--color-text-primary);
+}
+
+.date.mt-3 {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-20);
+}
+
+/* MAIN STATUS BLOCK
+-------------------------------------------------- */
+
+.overall-status[data-v-a2098280] {
+  margin-bottom: var(--spacing-16) !important;
+  box-shadow: none;
+  border-radius: var(--border-radius-500);
+  padding: var(--spacing-20) !important;
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-350);
+  line-height: var(--font-line-height-200);
+}
+.overall-status[data-v-a2098280]:has(.ok) {
+  border: 1px solid rgba(var(--rgb-color-green), .2);
+  background-color: rgba(var(--rgb-color-green), .06);
+}
+.overall-status[data-v-a2098280]:has(.warning) {
+  border: 1px solid rgba(var(--rgb-color-orange), .2);
+  background-color: rgba(var(--rgb-color-orange), .06);
+}
+.overall-status[data-v-a2098280]:has(.danger) {
+  border: 1px solid rgba(var(--rgb-color-red), .2);
+  background-color: rgba(var(--rgb-color-red), .06);
+}
+.overall-status[data-v-a2098280]:has(.status-maintenance) {
+  border: 1px solid rgba(var(--rgb-color-blue), .2);
+  background-color: rgba(var(--rgb-color-blue), .06);
+}
+
+.overall-status[data-v-a2098280] div {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-20);
+}
+
+.overall-status[data-v-a2098280] svg {
+  margin-right: 0 !important;
+  width: 1.5em;
+  height: 1.5em;
+}
+.overall-status[data-v-a2098280]:has(.ok) svg { color: var(--color-green); }
+.overall-status[data-v-a2098280]:has(.warning) svg { color: var(--color-orange); }
+.overall-status[data-v-a2098280]:has(.danger) svg { color: var(--color-red); }
+.overall-status[data-v-a2098280]:has(.status-maintenance) svg { color: var(--color-blue); }
+
+/* MAINTENANCE BLOCK
+-------------------------------------------------- */
+
+.shadow-box.bg-maintenance {
+  margin: var(--spacing-16) 0 !important;
+  box-shadow: none;
+  border: 1px solid rgba(var(--rgb-color-blue), .2);
+  border-radius: var(--border-radius-500);
+  background-color: rgba(var(--rgb-color-blue), .06) !important;
+  padding: var(--spacing-20) !important;
+  color: var(--color-text-heading) !important;
+}
+
+.shadow-box.bg-maintenance .alert-heading {
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-300);
+}
+
+.shadow-box.bg-maintenance .content {
+  color: var(--color-text-primary);
+}
+
+.timeslot {
+  display: flex;
+  margin: 0 !important;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background-color: transparent !important;
+  padding: var(--spacing-20) 0 0;
+  color: var(--color-text-primary) !important;
+  font-size: var(--font-size-50);
+}
+
+/* USER MARKDOWN ELEMENTS
+-------------------------------------------------- */
+
+.alert-heading.p-2 {
+  margin-bottom: var(--spacing-32);
+  padding: 0 !important;
+}
+
+.alert-heading.p-2 p {
+  margin: 0;
+}
+
+/* PAGE DESCRIPTION
+-------------------------------------------------- */
+
+div > .alert-heading.p-2:has(*) {
+  margin-top: var(--spacing-32);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-500);
+  background-color: var(--color-block-bg);
+  padding: var(--spacing-20) !important;
+}
+
+/* MONITOR GROUP
+-------------------------------------------------- */
+
+div[data-v-026459e0]:has(> .group-title) {
+  margin-bottom: var(--spacing-32) !important;
+}
+
+/* Monitor group title */
+.group-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-16);
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-350);
+  letter-spacing: -0.01em;
+}
+
+/* Monitor elements in the group */
+.shadow-box.monitor-list {
+  margin-top: 0 !important;
+  box-shadow: none;
+  background-color: transparent !important;
+  padding: 0;
+}
+
+.shadow-box.monitor-list > .monitor-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-16);
+}
+
+/* MONITOR ITEM — shadcn card style
+-------------------------------------------------- */
+
+.monitor-list .item {
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-500);
+  background-color: var(--color-block-bg);
+  padding: var(--spacing-16) var(--spacing-20) !important;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.monitor-list .item:hover {
+  background-color: var(--color-block-bg) !important;
+  box-shadow: 0px 4px 12px 0px rgba(0,0,0,.08);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.monitor-list .item > .row > div {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Monitor name and uptime percentage container */
+.info {
+  display: flex;
+  align-items: center;
+  order: 2;
+  margin-bottom: var(--spacing-8);
+}
+
+/* Monitor name */
+.item-name[data-v-026459e0] {
+  padding-left: 0;
+  overflow: hidden;
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-100);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -0.005em;
+}
+
+/* Uptime percentage */
+.badge {
+  all: unset;
+  order: 1;
+  margin-left: auto;
+  background-color: transparent !important;
+  color: var(--color-text-secondary) !important;
+  font-size: var(--font-size-50);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Monitor tags wrapper */
+.extra-info[data-v-026459e0] {
+  flex-wrap: wrap;
+  order: 1;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-4);
+}
+.extra-info:not(:has(div[data-v-12c40cbd])) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.extra-info[data-v-026459e0] div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+/* Monitor tags — shadcn badge style */
+.tag-wrapper {
+  align-items: center;
+  border-radius: 9999px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  font-size: var(--font-size-50);
+  font-weight: var(--font-weight-medium);
+}
+.tag-wrapper[style*="rgb(75, 85, 99)"] {
+  border: 1px solid rgba(var(--rgb-color-gray), .2);
+  background-color: rgba(var(--rgb-color-gray), .07) !important;
+  color: var(--color-gray) !important;
+}
+.tag-wrapper[style*="rgb(220, 38, 38)"] {
+  border: 1px solid rgba(var(--rgb-color-red), .2);
+  background-color: rgba(var(--rgb-color-red), .07) !important;
+  color: var(--color-red) !important;
+}
+.tag-wrapper[style*="rgb(217, 119, 6)"] {
+  border: 1px solid rgba(var(--rgb-color-orange), .2);
+  background-color: rgba(var(--rgb-color-orange), .07) !important;
+  color: var(--color-orange) !important;
+}
+.tag-wrapper[style*="rgb(5, 150, 105)"] {
+  border: 1px solid rgba(var(--rgb-color-green), .2);
+  background-color: rgba(var(--rgb-color-green), .07) !important;
+  color: var(--color-green) !important;
+}
+.tag-wrapper[style*="rgb(37, 99, 235)"] {
+  border: 1px solid rgba(var(--rgb-color-blue), .2);
+  background-color: rgba(var(--rgb-color-blue), .07) !important;
+  color: var(--color-blue) !important;
+}
+.tag-wrapper[style*="rgb(79, 70, 229)"] {
+  border: 1px solid rgba(var(--rgb-color-indigo), .2);
+  background-color: rgba(var(--rgb-color-indigo), .07) !important;
+  color: var(--color-indigo) !important;
+}
+.tag-wrapper[style*="rgb(124, 58, 237)"] {
+  border: 1px solid rgba(var(--rgb-color-purple), .2);
+  background-color: rgba(var(--rgb-color-purple), .07) !important;
+  color: var(--color-purple) !important;
+}
+.tag-wrapper[style*="rgb(219, 39, 119)"] {
+  border: 1px solid rgba(var(--rgb-color-pink), .2);
+  background-color: rgba(var(--rgb-color-pink), .07) !important;
+  color: var(--color-pink) !important;
+}
+
+/* Wrapper for the uptime bars */
+.wrap {
+  padding: 0 !important;
+}
+
+/* Uptime bars home */
+.hp-bar-big {
+  display: flex;
+  margin-bottom: 6px;
+  padding: 0;
+  border-radius: var(--border-radius-200);
+  overflow: hidden;
+}
+.mobile .hp-bar-big {
+  padding-bottom: 0;
+}
+
+/* Uptime bar segments */
+.hp-bar-big .beat-hover-area .beat[data-v-ce0d40a3] {
+  border-radius: 0;
+  background-color: var(--color-green);
+  width: 100% !important;
+  height: var(--size-uptime-bar-height) !important;
+}
+.hp-bar-big .beat-hover-area[data-v-ce0d40a3] {
+  flex: 1;
+  padding: 0 1px 0 0 !important;
+}
+.hp-bar-big .beat-hover-area[data-v-ce0d40a3]:not(.empty):hover,
+.hp-bar-big .beat-hover-area[data-v-ce0d40a3]:not(.empty):focus-visible {
+  transform: none;
+  opacity: .75;
+  outline: none;
+}
+.hp-bar-big .beat-hover-area:first-of-type .beat[data-v-ce0d40a3] {
+  border-top-left-radius: var(--border-radius-200);
+  border-bottom-left-radius: var(--border-radius-200);
+}
+.hp-bar-big .beat-hover-area:last-of-type .beat[data-v-ce0d40a3] {
+  margin: 0 !important;
+  border-top-right-radius: var(--border-radius-200);
+  border-bottom-right-radius: var(--border-radius-200);
+  padding: 0 !important;
+}
+.hp-bar-big .beat-hover-area .beat[data-v-ce0d40a3].empty {
+  background-color: var(--color-uptime-bar-empty-bg) !important;
+}
+.hp-bar-big .beat-hover-area .beat[data-v-ce0d40a3].down {
+  background-color: var(--color-red);
+}
+.hp-bar-big .beat-hover-area .beat[data-v-ce0d40a3].pending {
+  background-color: var(--color-orange);
+}
+.hp-bar-big .beat-hover-area .beat[data-v-ce0d40a3].maintenance {
+  background-color: var(--color-blue);
+}
+
+/* Uptime time label (below bars) */
+.word[data-v-ce0d40a3] {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-50);
+}
+
+/* FOOTER
+-------------------------------------------------- */
+
+footer[data-v-a2098280] {
+  margin: var(--spacing-32) 0 !important;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-50);
+}
+
+footer .alert-heading.p-2:has(*) {
+  margin-bottom: var(--spacing-16) !important;
+}
+
+/* Hide refresh timer */
+.refresh-info[data-v-a2098280] {
+  display: none;
+  opacity: 1;
+  margin-bottom: 0 !important;
+}
+
+/* EDIT WINDOW
+-------------------------------------------------- */
+
+.container:has(.edit) {
+  max-width: var(--size-edit-container-width);
+}
+
+.edit span[data-v-7d4a7f28][data-v-026459e0] {
+  padding: var(--spacing-4) var(--spacing-8);
+}
+
+.edit h4[data-v-7d4a7f28][data-v-a2098280][contenteditable="true"],
+.edit div[data-v-7d4a7f28][data-v-a2098280] {
+  padding: var(--spacing-8) var(--spacing-12) !important;
+  color: var(--color-text-heading);
+}
+
+/* OVERLAYS — Uptime bar tooltip
+-------------------------------------------------- */
+
+.tooltip-wrapper .tooltip-content[data-v-abd90d66] {
+  box-shadow: var(--shadow-filter);
+  border-color: var(--color-border);
+  background-color: var(--color-tooltip-bg) !important;
+  text-align: start;
+  border-radius: var(--border-radius-400);
+}
+.tooltip-wrapper .tooltip-content[data-v-abd90d66]::before {
+  display: none;
+}
+
+.tooltip-wrapper .tooltip-content .tooltip-status[data-v-abd90d66] {
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+}
+.tooltip-wrapper .tooltip-content .tooltip-status.status-up[data-v-abd90d66] { color: var(--color-green); }
+.tooltip-wrapper .tooltip-content .tooltip-status.status-pending[data-v-abd90d66] { color: var(--color-orange); }
+.tooltip-wrapper .tooltip-content .tooltip-status.status-down[data-v-abd90d66] { color: var(--color-red); }
+.tooltip-wrapper .tooltip-content .tooltip-status.status-maintenance[data-v-abd90d66] { color: var(--color-blue); }
+
+.tooltip-wrapper .tooltip-content .tooltip-time[data-v-abd90d66] {
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-50);
+}
+
+.tooltip-wrapper .tooltip-arrow[data-v-abd90d66] {
+  display: none;
+}
